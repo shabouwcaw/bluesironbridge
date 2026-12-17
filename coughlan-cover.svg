@@ -20,11 +20,11 @@
 <rect x="277" y="78" width="498" height="55" fill="#fffbe7"/>
 <g fill="#071651" font-size="40"><text x="345" y="119" text-anchor="end">7</text><text x="375" y="119">Waterford</text><text x="740" y="119" text-anchor="end">43</text></g>
 <rect x="287" y="135" width="478" height="55" fill="#1542c6"/>
-<g fill="#edf3ff" font-size="40"><text x="345" y="176" text-anchor="end">8</text><text x="375" y="176">Galway</text><text x="740" y="176" text-anchor="end">42</text></g>
+<g fill="#edf3ff" font-size="40"><text x="345" y="176" text-anchor="end">8</text><text x="740" y="176" text-anchor="end">42</text></g>
 <rect x="287" y="192" width="478" height="55" fill="#1134a0"/>
-<g fill="#edf3ff" font-size="40"><text x="345" y="233" text-anchor="end">9</text><text x="375" y="233">Drogheda</text><text x="740" y="233" text-anchor="end">40</text></g>
+<g fill="#edf3ff" font-size="40"><text x="345" y="233" text-anchor="end">9</text><text x="740" y="233" text-anchor="end">40</text></g>
 <rect x="287" y="249" width="478" height="55" fill="#1542c6"/>
-<g fill="#edf3ff" font-size="40"><text x="345" y="290" text-anchor="end">10</text><text x="375" y="290">Sligo Rovers</text><text x="740" y="290" text-anchor="end">25</text></g>
+<g fill="#edf3ff" font-size="40"><text x="345" y="290" text-anchor="end">10</text><text x="740" y="290" text-anchor="end">25</text></g>
 </g>
 <path d="M288 276 Q175 246 217 146" stroke="#ff6339" stroke-width="33" fill="none"/>
 <path d="M169 141L271 86 255 198Z" fill="#ff6339"/>
