@@ -13,9 +13,21 @@
 <path d="M92 59L940 357H475L109 115M914 98L82 346H492L901 137" fill="#98d6ff" opacity=".22"/>
 <use href="#tower" transform="translate(78 89) rotate(-8)"/>
 <use href="#tower" transform="translate(900 117) scale(.8) rotate(7)"/>
-<g fill="#fffbe7" font-family="Helvetica Neue,Arial,sans-serif" font-weight="900" text-anchor="middle">
-<text x="500" y="76" font-size="24" letter-spacing="9">WATERFORD FC</text>
-<text x="493" y="280" font-size="245" letter-spacing="-12">4-4-2</text></g>
+<g font-family="Helvetica Neue,Arial,sans-serif" font-weight="800">
+<rect x="287" y="30" width="478" height="284" fill="#061443"/>
+<text x="314" y="64" font-size="23" letter-spacing="3" fill="#c6deff">PREMIER DIVISION</text>
+<text x="738" y="64" font-size="23" letter-spacing="2" text-anchor="end" fill="#c6deff">PTS</text>
+<rect x="277" y="78" width="498" height="55" fill="#fffbe7"/>
+<g fill="#071651" font-size="40"><text x="345" y="119" text-anchor="end">7</text><text x="375" y="119">Waterford</text><text x="740" y="119" text-anchor="end">43</text></g>
+<rect x="287" y="135" width="478" height="55" fill="#1542c6"/>
+<g fill="#edf3ff" font-size="40"><text x="345" y="176" text-anchor="end">8</text><text x="375" y="176">Galway</text><text x="740" y="176" text-anchor="end">42</text></g>
+<rect x="287" y="192" width="478" height="55" fill="#1134a0"/>
+<g fill="#edf3ff" font-size="40"><text x="345" y="233" text-anchor="end">9</text><text x="375" y="233">Drogheda</text><text x="740" y="233" text-anchor="end">40</text></g>
+<rect x="287" y="249" width="478" height="55" fill="#1542c6"/>
+<g fill="#edf3ff" font-size="40"><text x="345" y="290" text-anchor="end">10</text><text x="375" y="290">Sligo Rovers</text><text x="740" y="290" text-anchor="end">25</text></g>
+</g>
+<path d="M288 276 Q175 246 217 146" stroke="#ff6339" stroke-width="33" fill="none"/>
+<path d="M169 141L271 86 255 198Z" fill="#ff6339"/>
 <path fill="#071446" stroke="#3765f3" stroke-width="8" d="M-5 245L470 333 1005 249V410H-5Z"/>
 <path fill="url(#crowd)" d="M0 271L470 355 1000 273V400H0Z"/>
 <path fill="#1145ef" d="M0 373H1000V400H0Z"/>
