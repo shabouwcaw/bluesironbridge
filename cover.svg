@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#071651"/><stop offset=".68" stop-color="#1643ef"/><stop offset="1" stop-color="#75bcff"/></linearGradient>
+<pattern id="dot" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#0c165b"/></pattern>
+<pattern id="lamp" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="8.5" cy="8.5" r="6" fill="#fffdd5"/></pattern>
+<pattern id="frame" width="26" height="40" patternUnits="userSpaceOnUse"><path d="M0 0L26 40M26 0L0 40H26" fill="none" stroke="#050f40" stroke-width="3"/></pattern>
+<g id="tower"><path fill="url(#frame)" stroke="#050f40" stroke-width="6" d="M0 0h26v520H0z"/><rect x="-60" y="-58" width="146" height="78" fill="#060f3f"/><rect x="-55" y="-53" width="136" height="68" fill="url(#lamp)" transform="translate(-1 2)"/></g>
+<pattern id="crowd" width="49" height="21" patternUnits="userSpaceOnUse"><path stroke="#4880ff" stroke-width="5" stroke-dasharray="4 8 8 6 3 2" d="M0 3H49M-6 14H49"/><path stroke="#fff" stroke-width="4" stroke-dasharray="4 38" d="M20 6h29"/></pattern>
+</defs>
+<rect width="760" height="640" fill="url(#sky)"/>
+<circle cx="399" cy="335" r="253" fill="#407aff"/>
+<circle cx="399" cy="335" r="253" fill="url(#dot)" opacity=".55"/>
+<path d="M79 87L760 348V540L124 148M698 236L0 527H250L712 260" fill="#98d6ff" opacity=".22"/>
+<g fill="#fffbe7" font-family="Helvetica Neue,Arial,sans-serif" font-weight="900" text-anchor="middle">
+<text x="382" y="78" font-size="21" letter-spacing="9">WATERFORD FC</text>
+<text x="380" y="438" font-size="434" letter-spacing="-28" transform="translate(-10 0)">27</text></g>
+<use href="#tower" transform="translate(78 115) rotate(-8)"/><use href="#tower" transform="translate(685 231) scale(.63) rotate(5)"/>
+<path fill="#071446" d="M0 391L253 481 760 384V640H0Z"/><path fill="#3765f3" d="M0 386L253 477 760 380V391L253 489 0 398Z"/>
+<path fill="url(#crowd)" d="M0 423L254 509 760 412V571H0Z"/>
+<path fill="#1145ef" d="M0 533L760 548V640H0Z"/>
+<path d="M0 559L760 570M107 640L335 564M210 562v-43h97v44" fill="none" stroke="#fff" stroke-width="3"/>
+<path fill="url(#dot)" opacity=".24" d="M0 0h760v640H0z"/>
+<path d="M598 640V473" stroke="white" stroke-width="5"/><path d="M600 472q43 14 99-2l-99 54" fill="#ff6137"/>
+</svg>
