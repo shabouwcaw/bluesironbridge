@@ -13,11 +13,28 @@ function remember(){
     playoff=null;
     $('resume-final').hidden=true;
   }
-  if(current&&next!==current)historyStack.push(current);
+  // Only keep the XI and tactical settings. A signing leaves the XI intact.
+  if(current&&next!==current){
+    const [,oldSale,,,team,settings]=JSON.parse(current);
+    const [,,,,newTeam,newSettings]=JSON.parse(next);
+    if(Boolean(oldSale)!==Boolean(sale))historyStack.length=0;
+    else if(JSON.stringify([team,settings])!==JSON.stringify([newTeam,newSettings])){
+      historyStack.push({team,settings});
+    }
+  }
   if(historyStack.length>60)historyStack.shift();
   current=next;
   $('undo').disabled=!historyStack.length;
   $('wallet').innerHTML=money(funds())+'<small>'+money(remainingPay())+'/wk</small>';
+}
+function undoTactics(){
+  if(!historyStack.length)return;
+  const {team,settings}=historyStack.pop();
+  xi=team.map(([id,role,x,y])=>({p:players[id],role,x,y}));
+  syncFormation();
+  controls.forEach((id,i)=>$(id).selectedIndex=settings[i]);
+  current=null;
+  render();
 }
 function restore(raw){
   const [v,fee,ids,shape,team,settings]=JSON.parse(raw);

@@ -145,7 +145,7 @@ $('formation').onchange=()=>{
   xi=reshape(xi,$('formation').value);
   render();
 };
-$('undo').onclick=()=>{if(historyStack.length)restore(historyStack.pop())};
+$('undo').onclick=undoTactics;
 controls.forEach(id=>$(id).onchange=()=>render());
 $('dismiss').onclick=()=>$('profile').close();
 function editFee(open){
@@ -167,12 +167,12 @@ function transact(value){
     return;
   }
   if(spent()>90000+value){
-    $('notice').textContent='Undo '+money(spent()-90000-value)+' of signings first.';
+    $('notice').textContent='Signed players are committed. This would leave you '+money(spent()-90000-value)+' short on fees.';
     $('fee').value=sale;
     return;
   }
   if(wageBill()>wageRoom(value===0)){
-    $('notice').textContent='Free up '+money(wageBill()-wageRoom(value===0))+'/week before keeping Lonergan.';
+    $('notice').textContent='Keeping Lonergan would put you '+money(wageBill()-wageRoom(true))+'/week over the wage limit.';
     return;
   }
   let note='';
@@ -199,25 +199,6 @@ function transact(value){
   editFee(false);
   render(note);
 
-}
-function trade(p){
-  if(!purchases.includes(p)){
-    if(p.blocked||p.price===null)return;
-    const agreed=offers.get(p.id);
-    if(!agreed)return profile(p);
-    if(!affordable(p))return;
-    wages.set(p.id,agreed.pay);
-    purchases.unshift(p);
-    market=false;
-    render(p.last+' signed.',p);
-    if(innerWidth<=800)$('grass').scrollIntoView({block:'center'});
-  }else{
-    const slot=xi.find(s=>s.p===p);
-    if(slot)slot.p=bench().sort((a,b)=>fit(b,slot.role)-fit(a,slot.role))[0];
-    wages.delete(p.id);
-    purchases=purchases.filter(q=>q!==p);
-    render('Signing undone.'+(slot?' '+slot.p.last+' comes in.':''));
-  }
 }
 $('market').onclick=()=>{market=true;render()};
 $('bench').onclick=()=>{market=false;render()};
@@ -283,10 +264,10 @@ function renderList(){
     const bid=market?quote(p):null;
     const delta=market&&$('sort').value==='points'?marketGain(p):null;
     const label=market?(p.blocked?'View reason':bid.declined?'Declined':owned?'Signed':
-      (offers.has(p.id)?'Agreed':bid.chance+'%'+(delta==null?' chance':''))+(delta==null?'':' · '+signedRate(delta,1)+' pts')):'';
-    const action=owned?'<button class="undo" data-trade="'+p.id+'">Undo</button>':
+      bid.chance+'%'+(delta==null?' chance':'')+(delta==null?'':' · '+signedRate(delta,1)+' pts')):'';
+    const action=owned?'':
       market&&p.blocked?`<button class="unavailable" data-info="${p.id}">Unavailable</button>`:
-      market?`<button class="buy" data-send="${p.id}" ${affordable(p)?'':'disabled'}>${bid.declined?'Declined':offers.has(p.id)?'Reinstate':'Send offer'}</button>`:'';
+      market?`<button class="buy" data-send="${p.id}" ${affordable(p)?'':'disabled'}>${bid.declined?'Declined':'Send offer'}</button>`:'';
     const cost=market&&!p.blocked?`<em class="cost">${p.price?money(p.price):'Free'} · ${money(bid.pay)}/wk</em>`:'';
     return `<div class="player"><${tag} class="pick" ${market?'data-profile="'+p.id+'"':'data-id="'+p.id+'" aria-pressed="'+(p===selected)+'"'}>
     ${market?'':'<span class="grip" aria-hidden="true">⠿</span>'}<span class="pos p${p.group}">${market?p.roles.find(positionMatch):p.roles[0]}</span>
@@ -401,8 +382,6 @@ document.addEventListener('click',e=>{
   if(info)return profile(players[info.dataset.info]);
   const view=e.target.closest('[data-profile]');
   if(view)return profile(players[view.dataset.profile]);
-  const tradeButton=e.target.closest('[data-trade]');
-  if(tradeButton&&purchases.includes(players[tradeButton.dataset.trade]))return trade(players[tradeButton.dataset.trade]);
   const el=e.target.closest('[data-id]');
   if(el){
     const p=players[el.dataset.id];

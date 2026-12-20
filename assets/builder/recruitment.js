@@ -150,11 +150,11 @@ function wagePanel(p){
   if(room<0)short.push(money(-room)+'/week over the wage limit');
   return `<section class="terms">
     <div class="row"><b>${p.kind==='Loan'?'Loan · ':''}${p.price?money(p.price):'Free'}</b><b>${money(pay)}/wk</b>
-    ${previous?'<b>Agreed</b>':'<button id="why-offer" aria-expanded="false" aria-controls="reasons">'+chance+'% chance</button>'}</div>
-    ${previous?'':'<p id="reasons" hidden>'+reasons.join(' · ')+'</p>'}
+    <button id="why-offer" aria-expanded="false" aria-controls="reasons">${chance}% chance</button></div>
+    <p id="reasons" hidden>${reasons.join(' · ')}</p>
     ${loanRoutes.has(p.name)?'<p class="fine"><a href="'+loanRoutes.get(p.name)[1]+'">'+loanRoutes.get(p.name)[0]+'</a> · availability unconfirmed</p>':''}
     <p id="balance">${short.length?short.join(' · '):'Left · '+money(cash)+' in fees · '+money(room)+'/wk'}</p>
-    <button id="offer" class="primary" ${short.length?'disabled':''}>${previous?'Reinstate signing':'Send offer'}</button>
+    <button id="offer" class="primary" ${short.length?'disabled':''}>Send offer</button>
   </section>`;
 }
 let refusalTimer;
@@ -169,7 +169,7 @@ function sendOffer(p){
   if(!affordable(p))return;
   $('refusal').hidden=true;
   const {pay,chance}=quote(p);
-  const declined=!offers.has(p.id)&&Math.random()*100>=chance;
+  const declined=Math.random()*100>=chance;
   offers.set(p.id,{pay,chance,declined});
   if(declined){
     render();
@@ -181,6 +181,10 @@ function sendOffer(p){
     }
   }else{
     if($('profile').open)$('profile').close();
-    trade(p);
+    wages.set(p.id,pay);
+    purchases.unshift(p);
+    market=false;
+    render(p.last+' signed.',p);
+    if(innerWidth<=800)$('grass').scrollIntoView({block:'center'});
   }
 }

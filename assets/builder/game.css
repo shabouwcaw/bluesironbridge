@@ -68,7 +68,7 @@ button.pick{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:n
 .pos{background:#e0eaff;color:#1347b7;min-width:42px;text-align:center;padding:5px;border-radius:5px;font:bold 12px Archivo,Arial,sans-serif}
 .p3{background:#ffebe3;color:#b5371d}.p2{background:#d9f5e9;color:#076447}.p0{background:#fff0c1;color:#885000}
 .pick strong{margin-left:auto}
-.buy,.undo{padding:8px;font-size:13px;color:var(--blue)}
+.buy{padding:8px;font-size:13px;color:var(--blue)}
 .pick em{display:block;font:500 12px Archivo,Arial;color:var(--muted)}
 .grip{color:#8999b4;font-size:18px}
 .ghost{position:fixed;z-index:10;pointer-events:none;transform:translate(-50%,-110%);background:var(--ink);color:white;border:2px solid var(--lime);border-radius:6px;padding:6px;font-weight:bold}
