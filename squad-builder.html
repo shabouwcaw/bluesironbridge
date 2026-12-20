@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waterford Squad Builder 2027 · Blues Iron Bridge</title>
+<meta name="description" content="Pick Waterford’s starting XI, decide whether to sell Tommy Lonergan and simulate all 36 league matches in 2027.">
+<link rel="canonical" href="https://bluesironbridge.ie/squad-builder.html">
+<meta property="og:url" content="https://bluesironbridge.ie/squad-builder.html">
+<meta property="og:site_name" content="Blues Iron Bridge">
+<meta property="og:title" content="Waterford Squad Builder 2027">
+<meta property="og:description" content="Keep Tommy Lonergan or take the money? Pick your XI, make offers and play Waterford’s 2027 season.">
+<link rel="icon" href="bridge.svg">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/builder/game.css">
+<script defer src="assets/builder/league.js"></script>
+<script defer src="assets/builder/model.js"></script>
+<script defer src="assets/builder/players.js"></script>
+<script defer src="assets/builder/ratings.js"></script>
+<script defer src="assets/builder/recruitment.js"></script>
+<script defer src="assets/builder/manager.js"></script>
+<script defer src="assets/builder/game.js"></script>
+<script defer src="assets/builder/board.js"></script>
+<script defer src="assets/builder/season.js"></script>
+<script defer src="assets/builder/playoff.js"></script>
+<script defer src="assets/builder/share.js"></script>
+</head>
+<body>
+<header><nav><a href="index.html"><img src="bridge.svg" width="32" alt="">Blues Iron Bridge</a><a href="season-preview-2027.html">2027 preview ↗</a></nav></header>
+<main>
+<div class="intro"><div><div class="eyebrow">Premier Division &nbsp; / &nbsp; 2027</div>
+<h1>Waterford Squad Builder</h1></div>
+<div class="actions"><div id="wallet"></div><button id="simulate"><span>Season </span>forecast</button><button class="primary" id="play">Play the season <span>→</span></button></div></div>
+<button id="resume-final" class="primary" hidden>Resume the play-off →</button>
+<div class="layout">
+<section aria-label="Starting eleven">
+<div class="bar">
+<label>Formation<select id="formation"></select></label>
+<label>Tactics<select id="style"><option>Balanced</option><option>High press</option><option selected>Counter</option><option>All out attack</option></select></label>
+<button id="undo" disabled>↶ Undo</button>
+</div>
+<div id="grass">
+<svg class="lines" viewBox="0 0 600 560" preserveAspectRatio="none" aria-hidden="true">
+<defs><g id="box"><path d="M140 1v93h320V1M225 1v35h150V1M241 94Q300 143 359 94"/><circle cx="300" cy="65" r="2"/><path d="M1 15Q14 15 15 1M585 1Q586 15 599 15"/></g></defs>
+<path d="M1 1h598v558H1zM1 280H599"/><circle cx="300" cy="280" r="69"/><circle cx="300" cy="280" r="3"/><use href="#box"/><use href="#box" transform="translate(0 560) scale(1 -1)"/>
+</svg><div id="pitch"></div></div>
+<div id="hint" role="status"></div><div id="playerCard" hidden></div>
+<details id="advanced"><summary>Advanced tactics <span id="plan"></span></summary><div class="instructions">
+<label>Defensive line<select id="line"><option>Standard</option><option selected>Deep</option><option>High</option></select></label>
+<label>Passing<select id="passing"><option>Mixed</option><option>Short</option><option selected>Direct</option></select></label>
+<label>Attack down<select id="focus"><option>Either side</option><option>Left</option><option>Centre</option><option>Right</option></select></label>
+<label>Pressing<select id="press"><option>Normal</option><option>Low</option><option>Aggressive</option></select></label></div><p class="historical">In Graham Coughlan’s 22 league games, Waterford averaged 37.6% possession and played 32% of their passes long. They started six of the final seven in a 4-4-2.</p><button id="coughlan">Restore 2026 tactics</button></details>
+<section id="dna"></section>
+</section>
+<aside>
+<section class="funds">
+<div class="row"><div><small>Transfer budget</small><strong id="budget"></strong></div><div><small>Fees spent</small><b id="spent"></b></div></div>
+<div class="row wage"><span>Wages left <b id="available"></b></span><span id="committed"></span></div>
+<div class="row decision">
+<div><small id="bid-status">Improved offer</small><b>Tommy Lonergan</b></div>
+<button id="sell" aria-haspopup="dialog">View offers →</button>
+<div class="sale-actions" id="sale-actions" hidden>
+<button id="edit-fee" aria-controls="deal" aria-expanded="false">Edit fee</button>
+<button id="keep">Reverse sale</button>
+</div>
+</div>
+<form id="deal" hidden><label>Sale fee (€)<input type="number" inputmode="numeric" min="600001" step="1" required id="fee" value="750000"></label><button>Apply</button></form>
+<p id="notice" role="status"></p>
+</section>
+<section class="panel">
+<div class="tabs"><button id="bench">Bench</button><button id="market">Transfer market</button></div>
+<div id="filters" hidden>
+<input id="search" type="search" placeholder="Player, country or league" aria-label="Find a player">
+<select id="country" aria-label="Filter by football market"><option value="">All countries</option></select>
+<select id="kind" aria-label="Player type"><option>All players</option><option>Bring Them Home</option><option>Free agents</option><option>Loans</option><option>Marquee</option><option>Overseas</option><option value="overseasPremium">Overseas over €90k</option><option>Veteran</option><option>Prospect</option><option>First Division prospect</option><option>Unavailable</option></select>
+<div id="group" role="group" aria-label="Filter by position">
+<button data-role="" aria-pressed="true">All</button>
+<button data-role="GK" aria-pressed="false" title="Goalkeepers">GK</button>
+<button data-role="CB" aria-pressed="false" title="Centre-backs">CB</button>
+<button data-role="LB RB" aria-pressed="false" title="Full-backs">FB</button>
+<button data-role="DM CM AM LM RM" aria-pressed="false" title="Midfielders">MF</button>
+<button data-role="LW RW LM RM" aria-pressed="false">Wingers</button>
+<button data-role="ST" aria-pressed="false" title="Strikers">ST</button>
+</div>
+<select id="sort" aria-label="Order market"><option>Recommended</option><option>Lowest price</option><option>Highest price</option><option>Best rating</option><option>Most interested</option><option>Lowest wages</option><option value="points">Biggest points gain</option></select>
+<div class="row market-count"><label><input type="checkbox" id="affordable"> Affordable</label><small id="count" role="status"></small></div></div>
+<div id="list"></div></section>
+</aside>
+</div>
+<details class="guide"><summary>How the game works</summary>
+<details><summary>Squad and tactics</summary>
+<p>Drag a shirt to move it. Tap two players to swap, or tap a player and then open grass to move him. Gold ratings flag unfamiliar positions.</p>
+<p>The <a href="season-preview-2027.html#squad">opening XI</a> starts O’Neill alongside Mawene in midfield. We assume McMullan and Mawene stay. The bench draws from the <a href="https://waterfordfc.ie/2026/11/11/waterford-fc-2026-retained-list/">retained squad</a> and winter arrivals. Starting tactics reflect the <a href="coughlan-story.html">2026 run-in</a>.</p>
+<p>Reload to start a new game.</p>
+</details>
+<details><summary>Transfers and wages</summary>
+<p>The fee budget starts at <a href="https://www.transfermarkt.com/waterford-fc/transfers/verein/7609/saison_id/2025">€90,000</a>. Selling Lonergan adds the full fee and frees €1,250 a week. Any sale raises the wage limit from €1,800 to €3,050. Bigger fees leave more cash at the club.</p>
+<p>Biggest points gain ranks players by the change in your forecast if they start. A refusal ends talks for this window. Undo refunds both budgets and keeps accepted terms. Loans last one season and cost Waterford’s share of wages. Rival squads stay fixed.</p>
+<p>Fees, wages, availability and signing odds are estimates. Age, minutes, contracts and market values inform prices. We used <a href="https://www.transfermarkt.co.uk/spielbericht/index/spielbericht/4791436">Carty’s €40,000 transfer</a>, <a href="https://www.rte.ie/sport/soccer/2026/0728/1585531-loi-transfer-deadline-fitzgerald-joins-shamrock-rovers/">Fitzgerald’s reported €75,000 move</a>, the <a href="https://www.pfai.ie/news/pfa-ireland-welcomes-improved-player-welfare-and-contract-standards-2026-season">PFA Ireland pay scale</a> and the <a href="https://loitalk.com/is-the-league-of-ireland-becoming-too-expensive-to-win/">reported league average</a> as guides.</p>
+<p>Countries reflect where players played in 2025/26 or 2026. Clubs and contracts may have changed. Select Unavailable to see why some moves are ruled out.</p>
+</details>
+<details><summary>Forecast and board verdict</summary>
+<p>We simulate the <a href="https://waterfordfc.ie/2026/12/16/mens-fixtures-revealed-for-2027/">36 league fixtures</a> 2,000 times. The shaded band shows the middle 80% of points totals at each matchday. Forecasts reuse the same draws so you can compare changes. Playing a season draws a fresh result.</p>
+<p>We start with 2024–26 attack and defence ratings. Positions, player ratings, bench cover and tactics adjust expected goals. We vary team strength and draw goals from a Poisson distribution. Prospects improve, veterans tire and overseas signings add uncertainty.</p>
+<p>Scorers reflect each starter’s share of his team’s 2026 league goals, capped at one in three. Below 2,400 minutes we blend in position and finishing. Those two factors determine the share for players out of position or without Premier Division minutes.</p>
+<p>The board compares your finish with seventh and 43 points in 2026. Survival comes first. The first-year balance counts transfer income less fees and the change in 52 weeks of wages. The board grades the sale against the <a href="season-preview-2027.html#lonergan">reported €600,000 bid</a>. Each extra €120,000 moves the grade up one step, from modest to exceptional.</p>
+</details>
+<details><summary>Promotion and relegation</summary>
+<p>Tenth goes down. Ninth plays for survival. We simulate the <a href="https://www.leagueofireland.ie/mens/first-division/clubs/">2027 First Division</a> from last season’s scoring records and estimates for relegated clubs. We assume the <a href="https://www.leagueofireland.ie/news/explained-sse-airtricity-mens-first-division-play-offs/">2026 format</a> continues. Second play fifth and third play fourth over two legs. The winners meet for a place in the survival play-off.</p>
+<p>Your XI, tactics, league form and the gap between divisions shape the odds on neutral ground. A draw means 30 minutes of extra time, then a 50–50 shoot-out if needed. League results and scorer totals stay separate.</p>
+</details>
+<details><summary>Ratings and exchange rates</summary>
+<p>We compare players in the same position. A 2026 minute carries more than twice the weight of a 2025 minute. Ratings use goals, xG, chance creation, passing, duels, defensive actions and shot stopping. Small samples rely more on scouting estimates. Pace is estimated where tracking data is missing.</p>
+<p>Exchange rates follow players between leagues and adjust ratings. Fees and wages stay fixed. For example, 0.50 goals and assists per 90 at a rate of 0.80 becomes 0.40 in the LOI. We blend in age-adjusted projections where available.</p>
+<p>For defenders we translate duels, aerial wins and passing accuracy. Clearances and long passes depend heavily on tactics. Many comparisons rely on indirect moves.</p>
+<p>For keepers we estimate how much of the gap to their league’s average save rate carries over. We need 540 minutes and 30 shots on target. Goals prevented accounts for shot quality where available. Keeper and defensive adjustments are capped at ±2 rating points.</p>
+<p>Defensive +/− estimates the change in non-penalty xG conceded with a player on the pitch. +0.05 suggests one fewer expected goal conceded every 20 full games. This uses 2023–26 LOI lineups with shot maps and a minimum of 900 minutes. It has no effect on ratings.</p>
+</details>
+</details>
+</main>
+<div id="refusal" role="status" aria-atomic="true" hidden></div>
+<dialog id="bid" aria-labelledby="bid-title">
+<button id="bid-close" aria-label="Close bid">×</button>
+<div class="eyebrow">Transfer scenario</div>
+<h2 id="bid-title">What’s your price?</h2>
+<p>Waterford reportedly turned down €600,000.</p>
+<div id="bid-fees" role="group" aria-label="Choose a hypothetical offer">
+<label><input name="offer" type="radio" value="650000"><span>€650k</span></label>
+<label><input name="offer" type="radio" value="750000" checked><span>€750k</span></label>
+<label><input name="offer" type="radio" value="900000"><span>€900k</span></label>
+<label><input name="offer" type="radio" value="1000000"><span>€1m</span></label>
+</div>
+<div id="bid-summary"></div>
+<div class="bid-actions"><button id="reject">Keep Lonergan</button><button class="primary" id="accept">Accept offer</button></div>
+</dialog>
+<dialog id="profile"><button id="dismiss" aria-label="Close player card">×</button><div id="bio"></div></dialog>
+<dialog id="results" aria-labelledby="headline"><button id="close" aria-label="Close results">×</button><div id="report"></div><button class="primary" id="edit">Back to squad</button></dialog>
+</body></html>
