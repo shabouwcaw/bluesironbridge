@@ -13,10 +13,12 @@ if(location.hash.startsWith('#xi=')){
   try{history.replaceState(null,'',location.href.split('#')[0])}catch{location.hash=''}
 }
 // The link contains a compact season summary and the same XI as a lineup link.
-// It never stores the graphic on a server or replays a random season.
+// The preview service renders social cards from the same payload. Without it
+// the game can still open direct links on a local or static-only host.
+const previewOrigin=document.currentScript.dataset.previews;
 function resultLink(result){
   const payload=btoa(JSON.stringify([JSON.parse(state()),result])).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
-  return location.origin+location.pathname+'?result='+payload;
+  return previewOrigin?previewOrigin+'/r/'+payload:location.origin+location.pathname+'?result='+payload;
 }
 function resultSummary([rank,w,d,gf,ga,id,goals,outcome]){
   return 'My Waterford XI finished '+ordinal(rank)+' with '+(3*w+d)+' points. '+w+'W '+d+'D '+(36-w-d)+'L. '+gf+' scored, '+ga+' conceded.'+
