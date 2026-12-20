@@ -71,6 +71,7 @@ button.pick{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:n
 .buy{padding:8px;font-size:13px;color:var(--blue)}
 .pick em{display:block;font:500 12px Archivo,Arial;color:var(--muted)}
 .grip{color:#8999b4;font-size:18px}
+.landing{position:absolute;pointer-events:none;transform:translate(-50%,-50%);width:clamp(42px,10cqw,65px);aspect-ratio:1;border:2px dashed var(--lime);border-radius:50%;background:#cafa6330}
 .ghost{position:fixed;z-index:10;pointer-events:none;transform:translate(-50%,-110%);background:var(--ink);color:white;border:2px solid var(--lime);border-radius:6px;padding:6px;font-weight:bold}
 details{margin:22px auto 60px;line-height:1.6;color:var(--muted)}
 summary{font-weight:bold;cursor:pointer;color:var(--ink)}

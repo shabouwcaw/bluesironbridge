@@ -64,6 +64,28 @@ function roleAt(x,y){
   if(side)return side+(y<29?'W':y<48?'M':y<65?'WB':'B');
   return y<26?'ST':y<36?'AM':y<51?'CM':y<63?'DM':'CB';
 }
+// A fine invisible grid includes preset coordinates so rows line up across shapes.
+const gridX=[8,10,11,12,14,18,22,26,28,30,31,33,36,38,40,44,47,50,53,56,60,62,64,67,69,70,72,74,78,82,86,88,89,90,92];
+const gridY=[8,10,11,13,14,17,20,23,25,28,31,34,36,37,38,41,44,47,49,50,52,53,55,57,59,61,62,64,67,70,71,74,77,80,83,86,90,92];
+function snapPosition(x,y,width,height,shirtWidth,shirtHeight,occupied){
+  const requested=roleAt(x,y);
+  const marginX=(shirtWidth/2+2)*100/width,marginY=(shirtHeight/2+2)*100/height;
+  let best=null,score=Infinity;
+  for(const col of gridX){
+    if(col<marginX||col>100-marginX)continue;
+    for(const row of gridY){
+      if(row<marginY||row>100-marginY)continue;
+      const role=roleAt(col,row);
+      // Prefer a small shift within the same role to jumping across a line.
+      const distance=((col-x)*width/100)**2+((row-y)*height/100)**2;
+      const cost=distance+(role===requested?0:shirtHeight**2);
+      if(cost>=score||occupied.some(s=>Math.abs(col-s.x)<s.dx&&Math.abs(row-s.y)<s.dy))continue;
+      score=cost;
+      best={x:col,y:row,role};
+    }
+  }
+  return best;
+}
 function formationName(lineup){
   const counts=[0,0,0,0];
   for(const slot of lineup)counts[roleGroup(slot.role)]++;
@@ -290,45 +312,32 @@ function swap(a,b){
   if(second)second.p=a;
   render();
 }
-function dropPosition(p,x,y){
-  const slot=xi.find(s=>s.p===p);
-  if(!slot)return;
+function dropPosition(p,clientX,clientY){
+  if(!xi.some(s=>s.p===p))return;
   const rect=$('pitch').getBoundingClientRect();
   const shirt=document.querySelector('.shirt[data-id="'+p.id+'"]');
-  const horizontal=(shirt.offsetWidth/2+4)/rect.width*100;
-  const vertical=(shirt.offsetHeight/2+4)/rect.height*100;
-  x=Math.max(horizontal,Math.min(100-horizontal,(x-rect.left)/rect.width*100));
-  y=Math.max(vertical,Math.min(100-vertical,(y-rect.top)/rect.height*100));
-  return {x,y,role:roleAt(x,y)};
+  const occupied=xi.filter(s=>s.p!==p).map(s=>{
+    const other=document.querySelector('.shirt[data-id="'+s.p.id+'"]');
+    return {x:s.x,y:s.y,dx:(shirt.offsetWidth+other.offsetWidth+2)*50/rect.width,
+      dy:(shirt.offsetHeight+other.offsetHeight+2)*50/rect.height};
+  });
+  return snapPosition((clientX-rect.left)*100/rect.width,(clientY-rect.top)*100/rect.height,
+    rect.width,rect.height,shirt.offsetWidth,shirt.offsetHeight,occupied);
 }
 function move(p,clientX,clientY){
-  const slot=xi.find(s=>s.p===p);
-  if(!slot)return;
-  const {x,y,role}=dropPosition(p,clientX,clientY);
-  const rect=$('pitch').getBoundingClientRect();
-  const shirt=document.querySelector('.shirt[data-id="'+p.id+'"]');
-  const crowded=atY=>xi.some(s=>{
-    if(s===slot)return false;
-    const other=document.querySelector('.shirt[data-id="'+s.p.id+'"]');
-    return Math.abs(s.x-x)*rect.width/100<(other.offsetWidth+shirt.offsetWidth)/2+1&&
-      Math.abs(s.y-atY)*rect.height/100<(other.offsetHeight+shirt.offsetHeight)/2+1;
-  });
-  // Leave room for an adjacent midfielder when advancing a full-back.
-  let dropY=y;
-  if(role.endsWith('WB')&&crowded(y)){
-    dropY=Array.from({length:17},(_,i)=>48+i).sort((a,b)=>Math.abs(a-y)-Math.abs(b-y))
-      .find(atY=>!crowded(atY))??y;
-  }
-  if(crowded(dropY)){
-    $('hint').textContent='Too close to another shirt. Try a little more space.';
-    return;
-  }
-  Object.assign(slot,{x,y:dropY,role});
+  const drop=dropPosition(p,clientX,clientY);
+  if(!drop)return;
+  Object.assign(xi.find(s=>s.p===p),drop);
   syncFormation();
   render();
 }
 function targetAt(e){
-  return document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-id]');
+  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-id]');
+  if(!target?.classList.contains('shirt')||!xi.some(s=>s.p===drag.p))return target;
+  // Dropping on a shirt swaps players. The label and edges leave room to place one nearby.
+  const box=target.querySelector('svg').getBoundingClientRect();
+  return Math.abs(e.clientX-box.left-box.width/2)<box.width*.42&&
+    Math.abs(e.clientY-box.top-box.height/2)<box.height*.49?target:null;
 }
 document.addEventListener('pointerdown',e=>{
   const el=e.target.closest('[data-id]');
@@ -352,26 +361,47 @@ document.addEventListener('pointermove',e=>{
   target?.classList.add('target');
   const overPitch=document.elementFromPoint(e.clientX,e.clientY)?.closest('#pitch');
   const drop=overPitch&&!target&&dropPosition(drag.p,e.clientX,e.clientY);
+  if(drop){
+    if(!drag.marker){
+      drag.marker=document.createElement('div');
+      drag.marker.className='landing';
+      $('pitch').append(drag.marker);
+    }
+    drag.marker.style.left=drop.x+'%';
+    drag.marker.style.top=drop.y+'%';
+    drag.marker.hidden=false;
+  }else if(drag.marker)drag.marker.hidden=true;
   drag.ghost.textContent=drop?drag.p.last+' · '+drop.role+' · '+formationName(
     xi.map(s=>s.p===drag.p?drop:s)):drag.p.name;
   if(e.clientY<65||e.clientY>innerHeight-65)scrollBy(0,e.clientY<65?-12:12);
 });
 function endDrag(){
   drag?.ghost?.remove();
+  drag?.marker?.remove();
   document.querySelector('.target')?.classList.remove('target');
   drag=null;
 }
 document.addEventListener('pointercancel',endDrag);
 window.addEventListener('blur',endDrag);
 document.addEventListener('pointerup',e=>{
-  if(!drag||e.pointerId!==drag.id)return;
-  const {p,ghost}=drag;
+  // Touch browsers can redirect a tap on open grass to a nearby button.
+  // Read the original coordinates before that synthetic click is dispatched.
+  const grassTap=e.pointerType==='touch'&&e.isPrimary&&selected&&!drag?.ghost&&
+    xi.some(s=>s.p===selected)&&document.elementFromPoint(e.clientX,e.clientY)===$('pitch');
+  if(!grassTap&&(!drag||e.pointerId!==drag.id))return;
+  const p=grassTap?selected:drag.p;
+  const target=!grassTap&&drag.ghost&&targetAt(e);
+  const placing=grassTap||drag?.ghost;
   endDrag();
-  if(!ghost)return;
+  if(!placing)return;
   window.addEventListener('click',cancel,true);
-  function cancel(event){event.stopImmediatePropagation();event.preventDefault()}
+  function cancel(event){
+    window.removeEventListener('click',cancel,true);
+    if(Math.hypot(event.clientX-e.clientX,event.clientY-e.clientY)>24)return;
+    event.stopImmediatePropagation();
+    event.preventDefault();
+  }
   setTimeout(()=>window.removeEventListener('click',cancel,true),60);
-  const target=targetAt(e);
   if(target&&players[target.dataset.id]!==p)swap(p,players[target.dataset.id]);
   else if(document.elementFromPoint(e.clientX,e.clientY)?.closest('#pitch'))move(p,e.clientX,e.clientY);
 });
