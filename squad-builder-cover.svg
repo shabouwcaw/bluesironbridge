@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+ <linearGradient id="sky" x2=".15" y2="1"><stop stop-color="#08174e"/><stop offset="1" stop-color="#174cef"/></linearGradient>
+ <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#061443"/></pattern>
+ <pattern id="turf" width="530" height="120" patternUnits="userSpaceOnUse"><rect width="530" height="120" fill="#09654d"/><rect width="530" height="60" fill="#147558"/></pattern>
+ <g id="kit">
+  <path d="M-39-21L-14-33Q0-23 14-33L39-21 30 1 21-4 21 32H-21V-4L-30 1Z" stroke="#041b4a" stroke-width="8" transform="translate(0 5)" opacity=".55"/>
+  <path d="M-39-21L-14-33Q0-23 14-33L39-21 30 1 21-4 21 32H-21V-4L-30 1Z" stroke="#fffce9" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M-14-32Q0-10 14-32M-32-6L-23-11M32-6L23-11" stroke="#fffce9" stroke-width="4" fill="none"/>
+ </g>
+</defs>
+<rect width="1200" height="630" fill="url(#sky)"/>
+<path d="M0 465L590 122 668 0H1200V630H0Z" fill="#2057fb" opacity=".38"/>
+<rect width="1200" height="630" fill="url(#dots)" opacity=".32"/>
+<g font-family="Helvetica Neue,Arial,sans-serif" font-weight="900" fill="#fffce9">
+ <text x="87" y="115" font-size="29" letter-spacing="4">BLUES IRON BRIDGE</text>
+ <text x="80" y="235" font-size="95" letter-spacing="-5">Waterford</text>
+ <text x="79" y="349" font-size="128" letter-spacing="-7">Squad</text>
+ <text x="79" y="474" font-size="128" letter-spacing="-7">Builder</text>
+ <path d="M88 530h44" stroke="#cdff61" stroke-width="8"/>
+ <text x="154" y="540" font-size="30" fill="#cdff61" letter-spacing="3">2027 SEASON</text>
+</g>
+<g transform="translate(644 15) rotate(6 250 300)">
+ <rect x="-15" y="-90" width="544" height="800" fill="#03174b" opacity=".45"/>
+ <rect x="0" y="-90" width="530" height="800" fill="url(#turf)" stroke="#d3ff7b" stroke-width="6"/>
+ <g fill="none" stroke="#bcead3" stroke-width="3" opacity=".7">
+  <rect x="25" y="20" width="480" height="560"/><path d="M25 300H505M141 20v85h248V20m-180 0v34h112V20M141 580v-85h248v85m-180 0v-34h112v34"/>
+  <circle cx="265" cy="300" r="69"/><circle cx="265" cy="300" r="4" fill="#fff"/>
+  <path d="M214 105q51 60 102 0M214 495q51-60 102 0"/>
+ </g>
+ <g stroke="#cafa63" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M88 211Q70 147 97 91M431 211Q400 163 427 99" stroke-dasharray="11 17"/>
+  <path d="M69 94l28-11 11 28M400 102l28-11 11 28"/>
+ </g>
+ <g fill="#154aff">
+  <use href="#kit" x="188" y="103"/><use href="#kit" x="342" y="103"/>
+  <use href="#kit" x="83" y="250"/><use href="#kit" x="205" y="250"/><use href="#kit" x="325" y="250"/><use href="#kit" x="447" y="250"/>
+  <use href="#kit" x="83" y="401"/><use href="#kit" x="205" y="401"/><use href="#kit" x="325" y="401"/><use href="#kit" x="447" y="401"/>
+  <use href="#kit" x="265" y="526" fill="#ffb628"/>
+ </g>
+ <path d="M93 256l20 82 16-25 22 25 14-13-24-25 28-10Z" fill="#fffce9" stroke="#061443" stroke-width="6" stroke-linejoin="round"/>
+</g></svg>

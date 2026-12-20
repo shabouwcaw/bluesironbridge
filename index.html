@@ -25,13 +25,15 @@ main{padding:42px 0 72px}.line,.meta,h3{font:bold 12px/1.35 Archivo,Arial,sans-s
 main img{display:block;width:100%;object-fit:cover}.lead img{aspect-ratio:760/640}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:min(4vw,56px)}
 .grid a,.grid a>div{display:flex;flex-direction:column}.grid a>div{flex:1}.grid p{margin:0 0 20px}.grid .more{margin-top:auto}
-.grid img{aspect-ratio:1.7;margin-bottom:20px}.table{object-position:43% 50%}.cup{object-position:50% 23%}
+.grid img{aspect-ratio:1200/630;margin-bottom:20px}.table{object-position:43% 50%}.cup{object-position:50% 23%}
 .meta,.more{color:#1444cb;font-weight:800}.more{display:inline-block;margin-top:8px;font-size:15px}
 h2{font:700 clamp(28px,2.65vw,40px)/1.04 'Source Serif 4',Georgia,serif;letter-spacing:-.046em;margin:15px 0;text-wrap:balance}
 .lead h2{font-size:clamp(38px,4.6vw,72px);line-height:1.01}
 p{font:450 19px/1.45 'Source Serif 4',Georgia,serif;margin:12px 0;text-wrap:pretty}a:hover h2{color:#1444cb}
 .lead p{max-width:49ch;font-size:clamp(19px,1.55vw,24px)}
 footer .wrap{padding:32px 0;flex-wrap:wrap}footer p{max-width:620px;font-size:16px;margin:0}footer a{font-weight:700}
+@media(min-width:951px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:min(2.6vw,36px)}.grid h2{font-size:clamp(28px,2.25vw,35px)}}
+@media(min-width:701px) and (max-width:950px){.grid a:first-child{grid-column:1/-1;display:grid;grid-template-columns:42% 1fr;gap:3vw;align-items:center}.grid a:first-child img{margin:0}.grid a:first-child p{margin-bottom:14px}}
 @media(max-width:950px){.lead{gap:3vw}.lead img{height:100%;min-height:0}h1{padding-top:1.5vw}.meta{font-size:10px}p{font-size:17px}}
 @media(max-width:700px){header{height:58vw;background-size:177% 100%;background-position:56% 50%}h1{font-size:10vw;padding-top:3vw}main{padding:25px 0 45px}.line{font-size:10px;gap:6px;margin-bottom:18px}.lead{display:block}.lead img{height:auto;aspect-ratio:1.4;margin-bottom:16px}.lead h2{font-size:36px}.lead p{font-size:18px}.grid{grid-template-columns:1fr;gap:32px}.grid a+a{padding-top:32px;border-top:1px solid #b1bed3}.grid img{margin-bottom:16px}}
 @media(min-width:701px){.grid a:only-child{grid-column:1/-1;display:grid;grid-template-columns:42% 1fr;gap:4vw;align-items:center}.grid a:only-child img{margin:0;aspect-ratio:2.1}.grid a:only-child p{max-width:48ch}}
@@ -39,12 +41,16 @@ footer .wrap{padding:32px 0;flex-wrap:wrap}footer p{max-width:620px;font-size:16
 <body id="top">
 <header><h1>Blues Iron Bridge</h1></header>
 <main class="wrap"><div class="line"><span>Waterford FC</span><span>Independent fan media</span></div>
-<a href="squad-builder.html" style="display:flex;justify-content:space-between;align-items:center;gap:14px;background:#103fc4;color:white;padding:20px;margin-bottom:26px"><strong style="font-size:clamp(18px,3vw,32px);letter-spacing:-.04em">Waterford Squad Builder</strong><span style="font-weight:bold">Play now →</span></a>
 <a class="lead" href="season-preview-2027.html"><img src="cover.svg" alt="Waterford 27 under the floodlights"><div><div class="meta">2027 season preview &nbsp; / &nbsp; 25 min</div>
 <h2>Tipped for sixth, built to bother the top four</h2>
 <p>Kevin Long has gone to Cork City. Why might Waterford find him harder to replace than Tommy Lonergan?</p>
 <span class="more">Read the preview &nbsp; →</span></div></a>
 <div class="grid">
+<a href="squad-builder.html"><img src="assets/builder/share.png" width="1200" alt="Blue shirts arranged in a 4-4-2 on the Waterford tactics board"><div>
+<div class="meta">Interactive game &nbsp; / &nbsp; 2027</div>
+<h2>Waterford Squad Builder</h2>
+<p>Keep Tommy Lonergan or take the money? Pick your XI, make signings and play through all 36 league matches.</p>
+<span class="more">Play the game &nbsp; →</span></div></a>
 <a href="coughlan-story.html"><img class="table" src="coughlan-cover.svg?v=3" alt="Waterford climb from tenth to seventh in the Premier Division, finishing on 43 points"><div><div class="meta">Tactical analysis &nbsp; / &nbsp; 2026</div>
 <h2>How Graham Coughlan turned Waterford around</h2><p>Six points in 14 games, then 37 in 22. What changed on the pitch?</p><span class="more">Read the breakdown &nbsp; →</span></div></a>
 <a href="fai-cup-final-2026.html"><img class="cup" src="cup-cover.svg" alt="The FAI Cup under the floodlights"><div>
