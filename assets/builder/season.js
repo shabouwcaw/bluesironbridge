@@ -307,21 +307,21 @@ function finish(){
     <div class="eyebrow">Season review · 2027</div>
     <h2 id="headline">${title}</h2>
     <div class="record">${ordinal(rank)} · ${us.p} points · ${us.w}W ${us.d}D ${36-us.w-us.d}L</div>
+    <div class="exports"><button id="share">Share my results</button><button id="download">Download image</button><button id="copy">Copy XI link</button></div>
+    <div id="shared" role="status"></div>
     ${decider?finalRecap(playoff)+verdict+context:context+verdict}
     <table><thead><tr><th>Waterford</th><th>2027</th><th>2026</th><th>Change</th></tr></thead><tbody>
     ${stats.map(([label,n,old],i)=>{const change=i===3?old-n:n-old;return `<tr><td>${label}</td><td><b>${i===3?ordinal(n):n}</b></td><td>${i===3?ordinal(old):old}</td><td>${change>0?'+':''}${change}</td></tr>`}).join('')}</tbody></table>
     <h3>League highlights</h3>
     <dl>${[['Biggest win',biggest?fixture(biggest):'No wins'],['Top scorer',topScorer],lonergan,['Unbeaten run',streak+' games']].filter(Boolean).map(([label,val])=>'<dt>'+label+'</dt><dd>'+val+'</dd>').join('')}</dl>
     ${signingResults(tally)}
-    <div class="exports"><button id="download">Download my XI</button><button id="share">Share my results</button><button id="copy">Copy XI link</button></div>
-    <div id="shared" role="status"></div>
     ${leagueStory(g.table,true,!!decider)}
     <details><summary>Final league table</summary>${standings(g)}</details>
     <details><summary>All 36 results and scorers</summary>${season.map((m,i)=>`<p><b>${i+1}. ${fixture(m)}</b>${m.goals.length?'<br>'+scorerText(m):''}</p>`).join('')}</details>`;
   $('edit').hidden=false;
   $('again').onclick=play;
   $('view').onclick=()=>simulate(true);
-  bindSharing(g,us,decider);
+  bindSharing(g,us,decider,top);
   $('results').scrollTop=0;
 }
 $('play').onclick=play;

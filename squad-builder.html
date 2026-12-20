@@ -149,4 +149,24 @@
 </dialog>
 <dialog id="profile"><button id="dismiss" aria-label="Close player card">×</button><div id="bio"></div></dialog>
 <dialog id="results" aria-labelledby="headline"><button id="close" aria-label="Close results">×</button><div id="report"></div><button class="primary" id="edit">Back to squad</button></dialog>
+<dialog id="share-sheet" aria-labelledby="share-title">
+<div class="row"><h2 id="share-title">Share my results</h2><button id="share-close" aria-label="Close sharing">×</button></div>
+<div class="share-layout">
+<img id="season-card" width="1080" height="1350" alt="">
+<div class="share-options">
+<div class="eyebrow">Season graphic</div>
+<button class="primary" id="save-card">Download image</button>
+<button id="send-card" hidden>Share image…</button>
+<p id="share-guide"></p>
+<div class="networks">
+<a id="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+<a id="twitter" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+<a id="instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+</div>
+<p>Facebook and X open a post with your results link. To include the graphic, attach the downloaded PNG.</p>
+<button id="copy-result">Copy results link</button>
+<button id="copy-caption">Copy caption</button>
+<div id="share-status" role="status"></div>
+<button id="try-xi" class="primary" hidden>Play with this XI →</button>
+</div></div></dialog>
 </body></html>

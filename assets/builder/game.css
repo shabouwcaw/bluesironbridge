@@ -440,3 +440,32 @@ dialog{overscroll-behavior:contain}
   .decision{gap:4px;font-size:13px}
   .decision small{letter-spacing:.5px}
 }
+
+/* Season graphic and sharing */
+#share-sheet{width:min(94%,790px);padding:24px}
+#share-sheet h2{font-size:30px;margin:0}
+#share-close{font-size:25px;padding:3px 9px}
+.share-layout{display:grid;grid-template-columns:1.28fr 1fr;gap:22px;align-items:center;margin-top:16px}
+#season-card{display:block;width:100%;height:auto;border-radius:10px;background:var(--ink)}
+.share-options{display:grid;gap:10px}
+.share-options p,#share-status{font-size:13px;color:var(--muted);margin:0}
+.share-options button,.networks a{font-size:14px;padding:12px 6px;text-align:center;border-radius:7px}
+.share-options button:not(.primary){background:#e2ebff;color:#113eaf}
+.share-options button:not(.primary):hover{background:#ccdbff}
+.networks{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.networks a{font-weight:800;font-size:13px;color:white;text-decoration:none}
+.networks a:hover{filter:brightness(.85)}
+#facebook{background:#125ac9}
+#twitter{background:#101627}
+#instagram{background:linear-gradient(115deg,#7232b5,#bf2255)}
+#share-status:empty{display:none}
+#share-status textarea{width:100%}
+.exports #share{background:var(--blue);color:white}
+@media(max-width:700px){
+ #share-sheet{padding:16px}
+ #share-sheet h2{font-size:24px}
+ .share-layout{grid-template-columns:1fr;gap:14px;margin-top:10px}
+ #season-card{width:min(100%,36vh);margin:auto}
+ .share-options{gap:8px}
+ .share-options .eyebrow{display:none}
+}
