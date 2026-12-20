@@ -30,6 +30,9 @@ select,input{border:1px solid #c9d2e3;background:white;color:var(--ink);padding:
 .shirt{position:absolute;transform:translate(-50%,-50%);padding:0;display:grid;justify-items:center;gap:3px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .shirt svg{width:clamp(43px,9cqw,65px);filter:drop-shadow(0 3px 2px #00294560);transition:transform .15s}
 .shirt span{font-size:clamp(10px,2.1cqw,14px);background:#071d48;padding:3px 7px;border-radius:5px;color:white;white-space:nowrap;box-shadow:0 2px 3px #001c3333}
+.shirt span{display:flex;max-width:21cqw;align-items:center}
+.shirt i{font-style:normal;overflow:hidden;text-overflow:ellipsis}
+.five .shirt span{max-width:18cqw}
 .shirt b{color:var(--lime);padding-left:4px}
 .shirt .off{color:#ffb746}
 .shirt:hover,.shirt[aria-pressed=true]{background:none;z-index:2}
@@ -142,7 +145,7 @@ dialog h2{font-size:32px}
 .shirt.suitable span{outline:2px solid var(--lime)}
 #filters{gap:6px;padding:12px}
 #filters #search,#group{grid-column:1/-1}
-#group{display:grid;grid-template-columns:repeat(5,1fr) 1.65fr 1fr;gap:2px;background:#edf3ff;border-radius:8px;padding:3px}
+#group{display:grid;grid-template-columns:repeat(6,1fr) 1.8fr 1fr;gap:2px;background:#edf3ff;border-radius:8px;padding:3px}
 #group button{min-width:0;font-size:13px;font-weight:800;color:#264578;padding:9px 0}
 #group button:hover{background:#dae6ff}
 #group button[aria-pressed=true]{background:var(--blue);color:white}
@@ -232,7 +235,7 @@ dialog{overscroll-behavior:contain}
  .meter{gap:4px}
 }
 @container(max-width:480px){
- .shirt span{font-size:clamp(10px,3cqw,13px);padding:3px}
+ .shirt span{font-size:clamp(10px,3cqw,13px);padding:3px;max-width:19cqw}
  .five .shirt span{font-size:clamp(9px,2.7cqw,12px);padding:3px 1px}
  .shirt svg{width:clamp(45px,12cqw,56px)}
 }

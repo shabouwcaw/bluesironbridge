@@ -44,7 +44,7 @@ function restore(raw){
   });
   xi=lineup; purchases=ids.map(id=>players[id]); sale=fee;
   $('fee').value=fee||$('fee').defaultValue;
-  $('formation').value=shape;
+  syncFormation();
   controls.forEach((id,i)=>$(id).selectedIndex=settings[i]);
   beforeSale=afterSale=null;
   editFee(false);
@@ -303,7 +303,7 @@ function profile(p){
 const mean=(arr,fn)=>arr.length?arr.reduce((n,s)=>n+fn(s),0)/arr.length:0;
 function tactics(playable=false,lineup=xi,reserves=bench(),settings=controls.map(id=>$(id).selectedIndex)){
   const s=strength(lineup,reserves);
-  const backs=lineup.filter(t=>groups[1].includes(t.role)),mids=lineup.filter(t=>groups[2].includes(t.role)),front=lineup.filter(t=>groups[3].includes(t.role));
+  const backs=lineup.filter(t=>roleGroup(t.role)===1),mids=lineup.filter(t=>roleGroup(t.role)===2),front=lineup.filter(t=>roleGroup(t.role)===3);
   const runners=lineup.filter(t=>t.role!=='GK');
   const avg=(arr,i)=>mean(arr,t=>t.p.attrs[i]);
   const pace=avg(backs,0),air=avg(front,5),energy=avg(runners,5);
@@ -328,7 +328,7 @@ function tactics(playable=false,lineup=xi,reserves=bench(),settings=controls.map
   if(press===2){a+=.07;d+=.06+(71-energy)*.008;notes.push(energy>=71?'Your side can sustain aggressive pressing.':'Aggressive pressing asks a lot of this XI.')}
   const pushed=backs.filter(t=>t.role!=='CB'&&t.y<68).length;
   a+=.025*pushed;d+=.03*pushed;
-  if(pushed)notes.push('Pushing the full-backs up opens space behind them.');
+  if(pushed)notes.push('Wide defenders pushing forward leave space behind them.');
   if(mids.filter(t=>t.role==='AM'||t.p.roles[0]==='AM').length>=2&&!mids.some(t=>t.role==='DM'||t.p.attrs[4]>=72)){
     d+=.09;notes.unshift('Two attacking midfielders need someone to shield the defence.');
   }

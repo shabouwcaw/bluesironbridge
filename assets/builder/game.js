@@ -1,13 +1,21 @@
 const $ = id => document.getElementById(id);
 const money = n => '€'+n.toLocaleString('en-IE');
-const groups = ['GK','LB CB RB','LM CM RM DM AM','LW ST RW'];
+const groups = ['GK','LB CB RB LWB RWB','LM CM RM DM AM','LW ST RW'];
+const roleGroup=role=>groups.findIndex(group=>group.split(' ').includes(role));
+function playerRoles(positions){
+  const roles=positions.split(' ');
+  for(const side of ['L','R']){
+    if(roles.includes(side+'B'))roles.push(side+'WB');
+  }
+  return roles;
+}
 const byName=new Map(estimates.map(([name,...data])=>[name,data]));
 const players=roster.map(([name,roles,prior,price,kind,former,original],id)=>{
   const [rating,cost,attrs,evidence]=byName.get(name)??[prior,price,original,{}];
-  return {id,name,last:name.split(' ').pop(),roles:roles.split(' '),rating,
+  return {id,name,last:name.split(' ').pop(),roles:playerRoles(roles),rating,
     kind,former,attrs,evidence,marketRating:evidence.marketRating??rating,route:overseasRoutes.get(name),
     country:overseasRoutes.get(name)?.[0]||evidence.country||'Ireland',
-    group:groups.findIndex(g=>g.includes(roles.split(' ')[0])),
+    group:roleGroup(roles.split(' ')[0]),
     price:cost===null?null:cost*1000};
 });
 for(const p of players){
@@ -16,34 +24,63 @@ for(const p of players){
   if(p.blocked)p.price=Infinity;
 }
 const tommy=players[9];
+// Coordinates are percentages from the top left. Keep presets in the same
+// zones as drag and tap placement, including the staggered wide players.
+const backFour=[[70,'LB CB CB RB']];
+const backThree=[[71,'CB CB CB',22]];
+const backFive=[...backThree,[55,'LWB RWB',78]];
+const frontTwo=[[13,'ST ST',34]];
+const frontThree=[[14,'LW ST RW',36]];
 const shapes={
-  '4-4-2':[[70,'LB CB CB RB'],[41,'LM CM CM RM'],[13,'ST ST']],
-  '4-3-3':[[70,'LB CB CB RB'],[43,'CM DM CM'],[13,'LW ST RW']],
-  '4-2-3-1':[[71,'LB CB CB RB'],[51,'DM DM'],[31,'LM AM RM'],[11,'ST']],
-  '3-5-2':[[70,'CB CB CB'],[50,'LM CM DM CM RM'],[13,'ST ST']],
-  '3-4-3':[[70,'CB CB CB'],[41,'LM CM CM RM'],[13,'LW ST RW']],
-  '5-3-2':[[70,'LB CB CB CB RB'],[41,'CM CM CM'],[13,'ST ST']]
+  '4-4-2':[...backFour,[41,'LM CM CM RM'],...frontTwo],
+  '4-3-3':[...backFour,[38,'CM CM',42],[53,'DM'],...frontThree],
+  '4-2-3-1':[...backFour,[52,'DM DM'],[31,'LM AM RM'],[11,'ST']],
+  '4-5-1':[...backFour,[41,'LM CM CM CM RM'],[13,'ST']],
+  '4-2-4':[...backFour,[42,'CM CM'],[14,'LW ST ST RW']],
+  '3-5-2':[...backThree,[41,'LM CM DM CM RM',20],...frontTwo],
+  '3-4-3':[...backThree,[41,'LM CM CM RM'],...frontThree],
+  '5-3-2':[...backFive,[36,'CM CM CM',20],...frontTwo],
+  '5-2-3':[...backFive,[37,'CM CM'],...frontThree]
 };
 function slots(shape) {
   const arr=[{role:'GK',x:50,y:90}];
-  for(const [y,row] of shapes[shape]){
+  for(const [y,row,spacing] of shapes[shape]){
     const roles=row.split(' ');
-    roles.forEach((role,i)=>arr.push({role,y,x:50+(i-(roles.length-1)/2)*[0,0,38,32,24,19][roles.length]}));
+    const gap=spacing??[0,0,38,32,24,19][roles.length];
+    roles.forEach((role,i)=>arr.push({role,y:role==='DM'&&roles.length===5?52:y,x:50+(i-(roles.length-1)/2)*gap}));
   }
   return arr;
 }
 function fit(p,role,rating=p.rating){
   if(p.roles.includes(role))return rating;
   if(role==='GK'||!p.group)return 10;
-  const distance=Math.abs(p.group-groups.findIndex(g=>g.includes(role)));
+  if(role.endsWith('WB')&&p.roles.includes(role[0]+'M'))return rating-3;
+  const distance=Math.abs(p.group-roleGroup(role));
   return rating-[5,10,22][distance];
 }
 function roleAt(x,y){
   if(y>80&&x>30&&x<70)return 'GK';
-  const wide=x<27?'L':x>73?'R':'';
-  if(y>=61)return (x<21?'L':x>79?'R':'C')+'B';
-  if(y>=26)return wide?wide+'M':y>50?'DM':y<36?'AM':'CM';
-  return wide?wide+'W':'ST';
+  const side=x<27?'L':x>73?'R':'';
+  if(side)return side+(y<29?'W':y<48?'M':y<65?'WB':'B');
+  return y<26?'ST':y<36?'AM':y<51?'CM':y<63?'DM':'CB';
+}
+function formationName(lineup){
+  const counts=[0,0,0,0];
+  for(const slot of lineup)counts[roleGroup(slot.role)]++;
+  const [keepers,backs,mids,front]=counts;
+  if(keepers!==1||!backs||!front)return 'Custom';
+  const holding=lineup.filter(s=>s.role==='DM').length;
+  if(holding&&holding<mids&&lineup.some(s=>s.role==='AM')){
+    return [backs,holding,mids-holding,front].join('-');
+  }
+  return [backs,mids,front].join('-');
+}
+function syncFormation(){
+  const name=formationName(xi);
+  const preset=Object.hasOwn(shapes,name);
+  const field=$('formation');
+  field.lastElementChild.textContent=preset?'Custom':name;
+  field.value=preset?name:'Custom';
 }
 let bidRejected=false,playoff=null;
 let beforeSale, afterSale, xi, purchases, sale, selected, market, drag;
@@ -84,7 +121,7 @@ function initialiseSquad(){
   $('fee').value=$('fee').defaultValue;
   if(ready)render();
 }
-$('formation').innerHTML=Object.keys(shapes).map(s=>'<option>'+s+'</option>').join('')+'<option disabled>Custom</option>';
+$('formation').innerHTML=Object.keys(shapes).map(s=>'<option>'+s+'</option>').join('')+'<option value="Custom" disabled>Custom</option>';
 function reshape(lineup,formation){
   // Preserve the XI and optimise role fit across all assignments.
   const next=slots(formation), memo=new Map();
@@ -205,7 +242,7 @@ function jersey(s){
   <path fill="#001855" opacity=".29" d="M20 20L25 61 55 61 60 20 60 66Q40 69 20 66Z"/>
   <path stroke="white" stroke-width="3" fill="none" d="M27 4Q40 18 53 4M5 22L17 30M75 22L63 30M15 10L26 6M65 10L54 6"/>
   <text x="40" y="46" font-family="Archivo,Arial" font-weight="900" font-size="21" fill="${keeper?'#071e55':'white'}" text-anchor="middle">${s.role}</text></svg>
-  <span>${s.p.last} <b class="${score<s.p.rating?'off':''}">${score}</b></span></button>`;
+  <span><i>${s.p.last}</i> <b class="${score<s.p.rating?'off':''}">${score}</b></span></button>`;
 }
 function render(note='',pick=null){
   selected=pick;
@@ -272,7 +309,7 @@ function swap(a,b){
   if(second)second.p=a;
   render();
 }
-function move(p,x,y){
+function dropPosition(p,x,y){
   const slot=xi.find(s=>s.p===p);
   if(!slot)return;
   const rect=$('pitch').getBoundingClientRect();
@@ -281,17 +318,32 @@ function move(p,x,y){
   const vertical=(shirt.offsetHeight/2+4)/rect.height*100;
   x=Math.max(horizontal,Math.min(100-horizontal,(x-rect.left)/rect.width*100));
   y=Math.max(vertical,Math.min(100-vertical,(y-rect.top)/rect.height*100));
-  if(xi.some(s=>{
+  return {x,y,role:roleAt(x,y)};
+}
+function move(p,clientX,clientY){
+  const slot=xi.find(s=>s.p===p);
+  if(!slot)return;
+  const {x,y,role}=dropPosition(p,clientX,clientY);
+  const rect=$('pitch').getBoundingClientRect();
+  const shirt=document.querySelector('.shirt[data-id="'+p.id+'"]');
+  const crowded=atY=>xi.some(s=>{
     if(s===slot)return false;
     const other=document.querySelector('.shirt[data-id="'+s.p.id+'"]');
     return Math.abs(s.x-x)*rect.width/100<(other.offsetWidth+shirt.offsetWidth)/2+1&&
-      Math.abs(s.y-y)*rect.height/100<(other.offsetHeight+shirt.offsetHeight)/2+1;
-  })){
+      Math.abs(s.y-atY)*rect.height/100<(other.offsetHeight+shirt.offsetHeight)/2+1;
+  });
+  // Leave room for an adjacent midfielder when advancing a full-back.
+  let dropY=y;
+  if(role.endsWith('WB')&&crowded(y)){
+    dropY=Array.from({length:17},(_,i)=>48+i).sort((a,b)=>Math.abs(a-y)-Math.abs(b-y))
+      .find(atY=>!crowded(atY))??y;
+  }
+  if(crowded(dropY)){
     $('hint').textContent='Too close to another shirt. Try a little more space.';
     return;
   }
-  Object.assign(slot,{x,y,role:roleAt(x,y)});
-  $('formation').value='Custom';
+  Object.assign(slot,{x,y:dropY,role});
+  syncFormation();
   render();
 }
 function targetAt(e){
@@ -315,7 +367,12 @@ document.addEventListener('pointermove',e=>{
   drag.ghost.style.left=e.clientX+'px';
   drag.ghost.style.top=e.clientY+'px';
   document.querySelector('.target')?.classList.remove('target');
-  targetAt(e)?.classList.add('target');
+  const target=targetAt(e);
+  target?.classList.add('target');
+  const overPitch=document.elementFromPoint(e.clientX,e.clientY)?.closest('#pitch');
+  const drop=overPitch&&!target&&dropPosition(drag.p,e.clientX,e.clientY);
+  drag.ghost.textContent=drop?drag.p.last+' · '+drop.role+' · '+formationName(
+    xi.map(s=>s.p===drag.p?drop:s)):drag.p.name;
   if(e.clientY<65||e.clientY>innerHeight-65)scrollBy(0,e.clientY<65?-12:12);
 });
 function endDrag(){
@@ -369,12 +426,13 @@ function strength(lineup=xi,reserves=bench()){
     // Keep fractional defensive adjustments in the XI even when the badge rounds.
     const score=exchange?.effect!=null?exchange.unadjusted+exchange.effect:s.p.rating;
     const value=fit(s.p,s.role,score)-70;
-    const weight=[0,.13,.5,.92][groups.findIndex(g=>g.includes(s.role))];
+    const line=roleGroup(s.role);
+    const weight=s.role.endsWith('WB') ? .32 : [0,.13,.5,.92][line];
     attack+=value*weight;
     defence+=value*(1-weight);
-    if(s.y<26)forwards++;
-    else if(s.y<61)mids++;
-    else if(s.role!=='GK')backs++;
+    if(line===3)forwards++;
+    else if(line===2)mids++;
+    else if(line===1)backs++;
     attack+=(50-s.y)*.035;
     defence-=(50-s.y)*.035;
   }
@@ -415,7 +473,7 @@ function simulate(fromReport=false){
   const line=values=>coords(values).join(' ');
   const band=coords(range.map(r=>r[1])).concat(coords(range.map(r=>r[0])).reverse()).join(' ');
   $('report').innerHTML=`
-    <div class="eyebrow">2027 forecast · ${$('formation').value} · ${$('style').value}</div>
+    <div class="eyebrow">2027 forecast · ${formationName(xi)} · ${$('style').value}</div>
     <h2 id="headline">${position} · ${pts.toFixed(1)} points</h2>
     <div class="forecast-change"><strong>${isOpening?'Opening XI':'Your changes · '+pointDelta(change)}</strong>
       ${isOpening?'':'<div>Opening XI · '+openingPoints.toFixed(1)+' points</div>'}

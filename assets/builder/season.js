@@ -4,7 +4,7 @@ const fixture=g=>`${g.venue==='H'?'Waterford':shortName(g.name)} ${g.home}–${g
 const scorerText=g=>g.goals.map(({p,minute})=>p.last+' '+minute+'′').join(', ');
 let season,day,timer,paused,speed;
 // Expected goal shares for players without a full season of Irish league data.
-const roleShare={GK:0,CB:.04,LB:.035,RB:.035,DM:.05,CM:.07,LM:.09,RM:.09,AM:.13,LW:.14,RW:.14,ST:.20};
+const roleShare={GK:0,CB:.04,LB:.035,RB:.035,LWB:.06,RWB:.06,DM:.05,CM:.07,LM:.09,RM:.09,AM:.13,LW:.14,RW:.14,ST:.20};
 function scorerShares(lineup){
   const shares=[],fallback=[];
   for(const {p,role} of lineup){

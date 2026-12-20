@@ -26,7 +26,7 @@ async function seasonImage(g,us,decider){
   block(0,0,1080,1440,'#071e55');
   write('BLUES IRON BRIDGE    /    WATERFORD 2027',54,72,30,'#cafa63');
   write(ordinal(g.rank)+'  ·  '+us.p+' points'+(decider?'  ·  '+(decider.survived?'Stayed up':'Relegated'):''),54,170,86);
-  write($('formation').value+'   /   '+$('style').value+'   /   '+us.gf+' scored   ·   '+(us.gf-us.gd)+' conceded',54,228,35);
+  write(formationName(xi)+'   /   '+$('style').value+'   /   '+us.gf+' scored   ·   '+(us.gf-us.gd)+' conceded',54,228,35);
   for(let i=0;i<10;i++)block(50,267+91*i,980,91,i%2?'#167d5a':'#208763');
   c.strokeStyle='#ffffff88';c.lineWidth=3;
   c.strokeRect(70,287,940,870);
