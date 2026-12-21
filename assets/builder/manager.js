@@ -173,6 +173,7 @@ function evidenceText(p){
   const e=p.evidence;
   const league=e.league||(e.comp==='IR2'?'Irish First Division':e.comp);
   const lines=[];
+  if(e.source)lines.push('<a href="'+e.source+'">Winter scouting source ↗</a>');
   if(p.route?.[3])lines.push('<a href="'+p.route[3]+'">Departure announced · '+p.route[2]+' ↗</a>');
   if(e.minutes)lines.push('2026 Premier Division · '+e.minutes.toLocaleString('en-IE')+' min'+(e.goals?' · '+e.goals+(e.goals===1?' goal':' goals'):''));
   if(e.nonPenaltyGoals!=null)lines.push(e.nonPenaltyGoals+' non-penalty goals · '+e.assists+' assist'+(e.assists===1?'':'s'));

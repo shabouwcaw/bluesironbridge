@@ -201,7 +201,16 @@ const roster = [
   ["Jack Sparkes","LB LM",78,255,"Marquee",false,[76,51,78,73,73,70]],
   ["Kai Fotheringham","RW AM",78,265,"Marquee",false,[82,74,72,80,40,58]],
   ["Jamie Gullan","ST",78,275,"Marquee",false,[75,80,74,75,38,70]],
-  ["Gavin Kilkenny","DM CM",78,290,"Marquee",false,[69,54,82,76,77,70]]
+  ["Gavin Kilkenny","DM CM",78,290,"Marquee",false,[69,54,82,76,77,70]],
+  ["Ian Lawlor","GK",76,40,"Veteran",false,[46,18,64,35,78,78]],
+  ["Anthony Forde","RB RM",74,15,"Veteran",false,[71,60,78,74,73,71]],
+  ["Seamus Conneely","DM CM",73,10,"Veteran",false,[54,51,78,65,75,72]],
+  ["Gavan Holohan","AM CM",76,15,"Veteran",true,[64,73,77,74,65,72]],
+  ["Graham Carey","LM AM LW",76,20,"Veteran",false,[62,74,82,79,51,65]],
+  ["Shane Duffy","CB",84,0,"Veteran",false,[53,55,72,54,88,91]],
+  ["Darragh Lenihan","CB",82,0,"Veteran",false,[62,44,74,59,85,84]],
+  ["Robbie Brady","LB LM LW",83,0,"Veteran",false,[69,73,88,83,78,70]],
+  ["Will Keane","ST AM",80,0,"Veteran",false,[64,82,75,74,40,78]]
 ];
 
 // Recent football market, independent of nationality and the game's deal type.
@@ -254,5 +263,14 @@ const overseasRoutes = new Map([
   ["Jack Sparkes",["England","A left-footed option for the wing-back role. Played 3,440 league minutes for Bristol Rovers in 2025/26."]],
   ["Kai Fotheringham",["Scotland","Four goals in 1,013 league minutes for St Johnstone in 2025/26. Try him wide right or behind the striker."]],
   ["Jamie Gullan",["Scotland","Eleven goals and eleven assists for St Johnstone in the 2025/26 league season. Pair him with Amond in a front two."]],
-  ["Gavin Kilkenny",["England","A Dublin midfielder with 3,273 league minutes for Swindon in 2025/26. Use him to start attacks from deep."]]
+  ["Gavin Kilkenny",["England","A Dublin midfielder with 3,273 league minutes for Swindon in 2025/26. Use him to start attacks from deep."]],
+  ["Ian Lawlor",["England","Crewe have an extension option. A winter move would need their approval."]],
+  ["Anthony Forde",["England","Altrincham’s right-sided option can cover wing-back or play further forward."]],
+  ["Seamus Conneely",["England","Give him a mobile partner and let him screen the centre-backs."]],
+  ["Gavan Holohan",["England","The former Blue from Kilkenny can make late runs from midfield. Boston United would need to agree to an early exit."]],
+  ["Graham Carey",["Scotland","Use Livingston’s experienced left-footer out wide or behind the forwards."]],
+  ["Shane Duffy",["England","Derby’s initial deal was short. If he becomes available, a deep line suits his aerial strength."]],
+  ["Darragh Lenihan",["England","Last reported training with Stoke. A spell without competitive minutes makes this a gamble."]],
+  ["Robbie Brady",["England","Try his delivery from left wing-back. The game assumes he is still looking for a club."]],
+  ["Will Keane",["England","A forward who can link play with Amond if his short deal at Doncaster ends in January."]]
 ]);

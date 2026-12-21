@@ -116,6 +116,10 @@ function standardOffer(p){
   let ceiling=90;
   if(loan)ceiling=opportunity?(overseas?35:50):20;
   else if(rival&&p.price)ceiling=e.minutes>=2000||p.marketRating>=80?10:25;
+  else if(overseas&&p.kind==='Veteran'&&!p.price&&p.marketRating>=80){
+    ceiling=p.marketRating>=83?5:10;
+    reasons.push('Established international with other options');
+  }
   else if(marquee){
     ceiling=e.end>=2028||e.other>=2200?5:10;
     reasons.push(e.end>=2028?'Multiple seasons left on contract':'High-value overseas transfer');
