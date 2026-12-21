@@ -197,7 +197,11 @@ const roster = [
   ["Mattias Männilaan","ST",78,305,"Marquee",false,[73,81,62,69,34,80]],
   ["Daniel Ask","CM",78,345,"Marquee",false,[69,57,81,74,70,72]],
   ["Maksims Tonisevs","RB",78,390,"Marquee",false,[81,48,73,72,76,73]],
-  ["Gustav Broman","CB",78,445,"Marquee",false,[69,44,69,55,81,82]]
+  ["Gustav Broman","CB",78,445,"Marquee",false,[69,44,69,55,81,82]],
+  ["Jack Sparkes","LB LM",78,255,"Marquee",false,[76,51,78,73,73,70]],
+  ["Kai Fotheringham","RW AM",78,265,"Marquee",false,[82,74,72,80,40,58]],
+  ["Jamie Gullan","ST",78,275,"Marquee",false,[75,80,74,75,38,70]],
+  ["Gavin Kilkenny","DM CM",78,290,"Marquee",false,[69,54,82,76,77,70]]
 ];
 
 // Recent football market, independent of nationality and the game's deal type.
@@ -246,5 +250,9 @@ const overseasRoutes = new Map([
   ["Mattias Männilaan",["Estonia","Scored 15 league goals in Estonia. Try him alongside Amond in a front two."]],
   ["Daniel Ask",["Sweden","Five assists in 1,653 minutes. Give him runners to pick out from central midfield."]],
   ["Maksims Tonisevs",["Latvia","One goal and three assists from right-back. Try him as the wide outlet in a 5-3-2."]],
-  ["Gustav Broman",["Sweden","Played 2,610 league minutes in Sweden. Use him at the heart of a back three."]]
+  ["Gustav Broman",["Sweden","Played 2,610 league minutes in Sweden. Use him at the heart of a back three."]],
+  ["Jack Sparkes",["England","A left-footed option for the wing-back role. Played 3,440 league minutes for Bristol Rovers in 2025/26."]],
+  ["Kai Fotheringham",["Scotland","Four goals in 1,013 league minutes for St Johnstone in 2025/26. Try him wide right or behind the striker."]],
+  ["Jamie Gullan",["Scotland","Eleven goals and eleven assists for St Johnstone in the 2025/26 league season. Pair him with Amond in a front two."]],
+  ["Gavin Kilkenny",["England","A Dublin midfielder with 3,273 league minutes for Swindon in 2025/26. Use him to start attacks from deep."]]
 ]);
