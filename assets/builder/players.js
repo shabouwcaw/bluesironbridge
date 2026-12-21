@@ -190,7 +190,14 @@ const roster = [
   ["Seb Ross","AM",69,60,"Overseas",false,[69,62,74,70,44,58]],
   ["Lukas Sietsema","AM",68,0,"Overseas",false,[68,61,71,69,43,57]],
   ["Yoas Yemane","AM",68,0,"Overseas",false,[68,63,72,69,43,57]],
-  ["Jakub Myszor","AM",73,85,"Overseas",false,[73,65,76,74,48,62]]
+  ["Jakub Myszor","AM",73,85,"Overseas",false,[73,65,76,74,48,62]],
+  // Keep new shared-link IDs at the end.
+  ["Oscar Uddenäs","RW",78,260,"Marquee",false,[81,73,75,80,43,65]],
+  ["Erik Hedenquist","CB",78,295,"Marquee",false,[63,38,66,54,79,84]],
+  ["Mattias Männilaan","ST",78,305,"Marquee",false,[73,81,62,69,34,80]],
+  ["Daniel Ask","CM",78,345,"Marquee",false,[69,57,81,74,70,72]],
+  ["Maksims Tonisevs","RB",78,390,"Marquee",false,[81,48,73,72,76,73]],
+  ["Gustav Broman","CB",78,445,"Marquee",false,[69,44,69,55,81,82]]
 ];
 
 // Recent football market, independent of nationality and the game's deal type.
@@ -233,5 +240,11 @@ const overseasRoutes = new Map([
   ["Corey Whelan",["England","Cover two positions with one wage. Start him centrally if Cann plays wide."]],
   ["Timi Sobowale",["England","A quicker centre-half to cover runs into the channels."]],
   ["Canice Carroll",["England","Use him centrally or drop him in front of the defence to close out midfield."]],
-  ["Ola Lawal",["England","A dribbler behind the front two. Give him a holding midfielder for cover."]]
+  ["Ola Lawal",["England","A dribbler behind the front two. Give him a holding midfielder for cover."]],
+  ["Oscar Uddenäs",["Sweden","Six goals and five assists in Sweden. Try him wide right in a front three."]],
+  ["Erik Hedenquist",["Sweden","At 1.94 m, he adds height in the centre of a deep back line."]],
+  ["Mattias Männilaan",["Estonia","Scored 15 league goals in Estonia. Try him alongside Amond in a front two."]],
+  ["Daniel Ask",["Sweden","Five assists in 1,653 minutes. Give him runners to pick out from central midfield."]],
+  ["Maksims Tonisevs",["Latvia","One goal and three assists from right-back. Try him as the wide outlet in a 5-3-2."]],
+  ["Gustav Broman",["Sweden","Played 2,610 league minutes in Sweden. Use him at the heart of a back three."]]
 ]);

@@ -75,14 +75,16 @@ function terms(p){
   const overseas=!!p.route||!!(e.comp&&!['IR1','IR2'].includes(e.comp));
   const loan=p.kind==='Loan';
   const premium=e.value>=300?200:e.value>=200?100:0;
-  const base=850*1.087**(p.marketRating-73)+premium+(rival?150:0)+(overseas?250:0);
+  // Higher-value overseas recruits compete for the same recurring wage budget.
+  const marquee=overseas&&!loan&&p.price>=250000;
+  const base=850*1.087**(p.marketRating-73)+premium+(marquee?roundPay(p.price/1000):0)+(rival?150:0)+(overseas?250:0);
   // A loan only charges Waterford's share. The parent club pays the balance.
   const weekly=loan?Math.max(350,roundPay(base*(overseas ? .70 : .60))):Math.max(450,roundPay(base));
-  return {rival,overseas,loan,weekly};
+  return {rival,overseas,loan,weekly,marquee};
 }
 function standardOffer(p){
   if(p.blocked)return {chance:0,pay:0,reasons:[p.blocked[1]]};
-  const {rival,overseas,loan,weekly}=terms(p);
+  const {rival,overseas,loan,weekly,marquee}=terms(p);
   const e=p.evidence;
   const reasons=[];
   let chance=66;
@@ -114,6 +116,10 @@ function standardOffer(p){
   let ceiling=90;
   if(loan)ceiling=opportunity?(overseas?35:50):20;
   else if(rival&&p.price)ceiling=e.minutes>=2000||p.marketRating>=80?10:25;
+  else if(marquee){
+    ceiling=e.end>=2028||e.other>=2200?5:10;
+    reasons.push(e.end>=2028?'Multiple seasons left on contract':'High-value overseas transfer');
+  }
   else if(overseas&&p.price){
     // Recruiting mid-season from a second tier abroad leaves less room to negotiate.
     const winterCompetition=['A2','BE2','DK2','NL2','PL2','TS2','E3G1','E3G2','SL1'].includes(e.comp);
