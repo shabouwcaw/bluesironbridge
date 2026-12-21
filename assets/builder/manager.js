@@ -175,6 +175,7 @@ function evidenceText(p){
   const lines=[];
   if(p.route?.[3])lines.push('<a href="'+p.route[3]+'">Departure announced · '+p.route[2]+' ↗</a>');
   if(e.minutes)lines.push('2026 Premier Division · '+e.minutes.toLocaleString('en-IE')+' min'+(e.goals?' · '+e.goals+(e.goals===1?' goal':' goals'):''));
+  if(e.nonPenaltyGoals!=null)lines.push(e.nonPenaltyGoals+' non-penalty goals · '+e.assists+' assist'+(e.assists===1?'':'s'));
   if(e.previous)lines.push('2025 Premier Division · '+e.previous.toLocaleString('en-IE')+' min');
   if(e.other){
     const sample=league+(e.season?' · '+e.season:'');
